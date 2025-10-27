@@ -30,3 +30,18 @@ echo -e "Top 5 processes by CPU usage\n ${top_5_proc}\n"
 
 top_5_mem=$(ps -eo pid,comm,%mem --sort=-%mem | head -n 6)
 echo -e "Top 5 processes by CPU usage\n ${top_5_mem}\n"
+
+name_os=$(cat /etc/os-release | head -n 1 | awk -F '"' '{print $2}')
+echo -e "Name OS: ${name_os}\n"
+
+uptime=$(uptime | awk '{print $1}')
+echo -e "Uptime: ${uptime}\n"
+
+load_average=$(uptime | awk '{print $8,$9,$10}')
+echo -e "Load Average: ${load_average}\n"
+
+log_user=$(last | head -n 5)
+echo -e "Logged in users:\n ${log_user}\n"
+
+faild_pass=$(grep "Failed password" /var/log/auth.log)
+echo -e "Faild Login\n ${faild_pass}"
